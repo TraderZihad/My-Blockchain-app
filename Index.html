@@ -1,1 +1,219 @@
-hsjhd
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZIHAD CHAIN | Premium Node</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --neon: #00ffa3; --deep: #0a0f1d; --card: rgba(20, 27, 45, 0.8); }
+        body { background-color: var(--deep); color: #ffffff; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        
+        /* গ্লোয়িং এবং ভাইব্রেন্ট ইফেক্ট */
+        .neon-border { border: 1px solid rgba(0, 255, 163, 0.3); box-shadow: 0 0 15px rgba(0, 255, 163, 0.1); }
+        .glass-card { background: var(--card); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .btn-vibrant { background: linear-gradient(90deg, #00ffa3 0%, #00d1ff 100%); color: #000; font-weight: 900; }
+        
+        .page { display: none; }
+        .active-page { display: block; animation: fadeInUp 0.5s ease-out; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-glow { text-shadow: 0 0 10px rgba(0, 255, 163, 0.6); }
+    </style>
+</head>
+<body class="pb-24">
+
+    <header class="p-6 flex justify-between items-center sticky top-0 z-50 bg-[#0a0f1d]/90 backdrop-blur-xl border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl btn-vibrant flex items-center justify-center shadow-[0_0_20px_rgba(0,255,163,0.3)]">
+                <i class="fa-solid fa-microchip text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-sm font-black tracking-widest text-white uppercase italic">Zihad Chain</h1>
+                <p class="text-[9px] text-[#00ffa3] font-bold tracking-widest">ECOSYSTEM V3</p>
+            </div>
+        </div>
+        <div id="ton-connect-button"></div>
+    </header>
+
+    <section id="activation-screen" class="px-6 py-12">
+        <div class="glass-card p-10 rounded-[3rem] neon-border text-center relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 w-32 h-32 bg-[#00ffa3]/10 blur-[50px]"></div>
+            
+            <div class="w-24 h-24 bg-[#00ffa3]/10 rounded-full flex items-center justify-center mx-auto mb-8 border border-[#00ffa3]/20">
+                <i class="fa-solid fa-fingerprint text-4xl text-[#00ffa3]"></i>
+            </div>
+            
+            <h2 class="text-2xl font-black mb-3 tracking-tight">Security Verification</h2>
+            <p class="text-[11px] text-gray-400 leading-relaxed mb-10 uppercase tracking-widest">
+                Node connection fee required to access the decentralized network.
+            </p>
+            
+            <div class="bg-black/50 rounded-[2rem] p-8 mb-10 border border-white/5 shadow-inner">
+                <p class="text-[10px] text-gray-500 font-bold uppercase mb-2">Network Fee</p>
+                <div class="flex justify-center items-end gap-2">
+                    <span class="text-4xl font-black text-white stat-glow">0.20</span>
+                    <span class="text-sm font-bold text-[#00ffa3] mb-1">TON</span>
+                </div>
+                <p class="text-[9px] text-gray-400 mt-3 font-mono">≈ 1.00 USD (ONE-TIME)</p>
+            </div>
+
+            <button onclick="processActivation()" class="w-full btn-vibrant py-5 rounded-2xl text-[11px] uppercase tracking-[0.2em] hover:scale-105 active:scale-95 transition-all shadow-lg">
+                Activate Network Node
+            </button>
+        </div>
+    </section>
+
+    <main id="dashboard" class="page px-6 pt-6">
+        <div class="glass-card p-8 rounded-[3rem] mb-8 relative overflow-hidden shadow-2xl border-t border-white/10">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <p class="text-[10px] text-[#00ffa3] font-black uppercase tracking-widest mb-1">Available Assets</p>
+                    <h1 class="text-5xl font-black tracking-tighter" id="display-balance">0.00</h1>
+                </div>
+                <div class="bg-[#00ffa3]/10 px-3 py-1 rounded-full border border-[#00ffa3]/20">
+                    <span class="text-[9px] font-bold text-[#00ffa3]">ACTIVE</span>
+                </div>
+            </div>
+            
+            <div class="flex gap-4">
+                <button class="flex-1 btn-vibrant py-4 rounded-2xl text-[10px] uppercase shadow-lg">Deposit</button>
+                <button class="flex-1 bg-white/5 py-4 rounded-2xl text-[10px] font-bold border border-white/10 uppercase">Withdraw</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="glass-card p-5 rounded-3xl">
+                <p class="text-[9px] text-gray-500 uppercase font-bold mb-1">Total Referrals</p>
+                <p class="text-xl font-black">248</p>
+            </div>
+            <div class="glass-card p-5 rounded-3xl">
+                <p class="text-[9px] text-gray-500 uppercase font-bold mb-1">Node Profit</p>
+                <p class="text-xl font-black text-[#00ffa3]">+12.5%</p>
+            </div>
+        </div>
+
+        <h3 class="text-xs font-black uppercase tracking-[0.2em] mb-4 ml-2 text-gray-500">Staking Programs</h3>
+        <div class="space-y-4 pb-10">
+            <div class="glass-card p-6 rounded-[2rem] flex justify-between items-center group">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#00ffa3]/20 to-transparent flex items-center justify-center border border-[#00ffa3]/20">
+                        <i class="fa-solid fa-bolt-lightning text-[#00ffa3]"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-black uppercase tracking-tight">Alpha Node</h4>
+                        <p class="text-[10px] text-gray-500">Yield: 15% Weekly</p>
+                    </div>
+                </div>
+                <button onclick="purchaseSlot(1, 1)" class="bg-white text-black px-6 py-3 rounded-xl font-black text-[10px] uppercase shadow-md">1 TON</button>
+            </div>
+        </div>
+    </main>
+
+    <main id="admin-panel" class="page px-6 pt-6">
+        <h2 class="text-2xl font-black mb-8 italic tracking-widest text-white uppercase">Owner Terminal</h2>
+        <div class="glass-card p-8 rounded-[2.5rem] neon-border">
+            <div class="space-y-8">
+                <div>
+                    <label class="text-[10px] font-black text-[#00ffa3] uppercase tracking-widest block mb-4">Asset Management</label>
+                    <input type="number" id="new-bal" class="w-full bg-black/40 border border-white/10 p-5 rounded-2xl mb-4 outline-none focus:border-[#00ffa3] transition-all text-sm font-bold" placeholder="Assign TON amount...">
+                    <button onclick="updateBal()" class="w-full btn-vibrant py-5 rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-xl">Confirm Allocation</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="fixed bottom-6 left-6 right-6 h-20 glass-card rounded-[2.5rem] flex justify-around items-center px-4 border border-white/10 shadow-2xl">
+        <button onclick="nav('dashboard', this)" class="nav-item text-[#00ffa3] flex flex-col items-center gap-1 transition-all">
+            <i class="fa-solid fa-rocket text-xl"></i>
+            <span class="text-[8px] font-black tracking-widest">DASHBOARD</span>
+        </button>
+        <button class="nav-item text-gray-600 flex flex-col items-center gap-1">
+            <i class="fa-solid fa-users-viewfinder text-xl"></i>
+            <span class="text-[8px] font-black tracking-widest">NETWORK</span>
+        </button>
+        <button id="owner-access" onclick="nav('admin-panel', this)" class="hidden nav-item text-gray-600 flex flex-col items-center gap-1">
+            <i class="fa-solid fa-fingerprint text-xl"></i>
+            <span class="text-[8px] font-black tracking-widest">TERMINAL</span>
+        </button>
+    </nav>
+
+    <script>
+        // আপনার ওনার ওয়ালেট (অটো পেমেন্ট এবং এক্সেস কন্ট্রোল)
+        const MASTER_WALLET = "UQBZBttmyOcKaaogIkiOfTMSN2lFJc_7S3DGZoKcJ1lURitl";
+
+        const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+            manifestUrl: 'https://raw.githubusercontent.com/ton-connect/demo-dapp-with-react/master/public/tonconnect-manifest.json',
+            buttonRootId: 'ton-connect-button'
+        });
+
+        // ওয়ালেট অথেনটিকেশন চেক
+        tonConnectUI.onStatusChange(wallet => {
+            if (wallet) {
+                const currentAddr = wallet.account.address;
+                // ওনার কিনা চেক করা হচ্ছে
+                if(currentAddr.toLowerCase().includes("uqbzbttmyockaaogikioftmsn2lfjc_7s3dgzokcj1luritl")) {
+                    document.getElementById('owner-access').classList.remove('hidden');
+                    document.getElementById('activation-screen').style.display = 'none';
+                    document.getElementById('dashboard').classList.add('active-page');
+                }
+            }
+        });
+
+        // নোড এক্টিভেশন লজিক ($1.00 USD ≈ 0.20 TON)
+        async function processActivation() {
+            if(!tonConnectUI.connected) return alert("Please establish wallet connection first.");
+
+            const transaction = {
+                validUntil: Math.floor(Date.now() / 1000) + 60,
+                messages: [{
+                    address: MASTER_WALLET,
+                    amount: "200000000" // 0.20 TON
+                }]
+            };
+
+            try {
+                await tonConnectUI.sendTransaction(transaction);
+                document.getElementById('activation-screen').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active-page');
+                alert("Node Identity Verified. Connection Established!");
+            } catch (e) {
+                alert("Verification Failed. Transaction Denied.");
+            }
+        }
+
+        async function purchaseSlot(id, price) {
+            const tx = {
+                validUntil: Math.floor(Date.now() / 1000) + 60,
+                messages: [{
+                    address: MASTER_WALLET,
+                    amount: (price * 1000000000).toString()
+                }]
+            };
+            try {
+                await tonConnectUI.sendTransaction(tx);
+                alert("Staking Initialized!");
+            } catch (e) { alert("Operation Aborted."); }
+        }
+
+        function nav(id, btn) {
+            document.querySelectorAll('main, section').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(id).classList.add('active-page');
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.replace('text-[#00ffa3]', 'text-gray-600'));
+            btn.classList.replace('text-gray-600', 'text-[#00ffa3]');
+        }
+
+        function updateBal() {
+            const val = document.getElementById('new-bal').value;
+            if(val) document.getElementById('display-balance').innerText = val + ' TON';
+        }
+    </script>
+</body>
+  </html>
+  
